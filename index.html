@@ -1,0 +1,2625 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>发布工作台</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --ink: #172541;
+      --ink-soft: #3b4b68;
+      --muted: #66758d;
+      --line: #e4e9f2;
+      --line-strong: #d3dce9;
+      --brand: #2862e4;
+      --brand-hover: #1b50cc;
+      --tint: #edf4ff;
+      --paper: #f4f6fb;
+      --surface: #ffffff;
+      --ok-bg: #e7f8f0;
+      --ok-fg: #05734f;
+      --bad-bg: #fff1f0;
+      --bad-fg: #c0392b;
+      --radius: 14px;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      font:
+        14px/1.55 -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        "Hiragino Sans GB",
+        sans-serif;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    button,
+    input,
+    select,
+    textarea,
+    .btn {
+      font: inherit;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--surface);
+      color: inherit;
+      border: 1px solid #d7dfec;
+      max-width: 100%;
+      min-width: 0;
+      transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%2366758d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 12px;
+    }
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: #b7c5dd;
+    }
+    button,
+    .btn,
+    select,
+    label {
+      cursor: pointer;
+    }
+    button:hover,
+    .btn:hover,
+    button.on {
+      color: var(--brand);
+      background: var(--tint);
+      border-color: #c5d9ff;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    button.black,
+    .black:hover {
+      background: var(--brand);
+      color: white;
+      border-color: var(--brand);
+      font-weight: 500;
+    }
+    .black:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: white;
+    }
+    button.danger:hover {
+      background: var(--bad-bg);
+      color: var(--bad-fg);
+      border-color: #f3c4bf;
+    }
+    button.ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+    button.ghost:hover {
+      background: #eef2f8;
+      color: var(--ink);
+      border-color: transparent;
+    }
+    input,
+    textarea {
+      accent-color: var(--brand);
+    }
+    :focus-visible {
+      outline: 2px solid #85acff;
+      outline-offset: 2px;
+    }
+    nav {
+      width: 204px;
+      background: var(--surface);
+      position: fixed;
+      inset: 0 auto 0 0;
+      border-right: 1px solid var(--line);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    nav b {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      margin: 0 6px 20px;
+    }
+    nav b:before,
+    #auth h2:before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      flex: none;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #598eff, #1b54e2);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 72%, 65% 30%, 25% 35%, 0 57%);
+    }
+    nav button,
+    aside button {
+      border: 1px solid transparent;
+      text-align: left;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+    }
+    nav button.on,
+    aside button.on {
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--tint);
+      border-color: transparent;
+    }
+    nav .black,
+    nav .black.on {
+      justify-content: center;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: var(--brand);
+      color: white;
+      border-color: var(--brand);
+      box-shadow: 0 4px 12px #2862e426;
+    }
+    nav .black.on {
+      background: var(--brand-hover);
+      box-shadow: 0 0 0 3px #dce8ff;
+    }
+    nav button:last-child {
+      margin-top: auto;
+      color: var(--muted);
+    }
+    .icon {
+      height: 18px;
+      width: 18px;
+      flex: none;
+    }
+    main {
+      margin-left: 204px;
+      padding: 30px 3%;
+      max-width: 1660px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 20px;
+    }
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    section,
+    dialog,
+    aside,
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-width: 0;
+    }
+    section,
+    aside {
+      box-shadow: 0 2px 10px #12274e08;
+    }
+    dialog {
+      width: min(92vw, 460px);
+      color: inherit;
+      overflow-wrap: anywhere;
+      padding: 0;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 48px #0f1d382e;
+    }
+    dialog::backdrop {
+      background: #0f1c3666;
+      backdrop-filter: blur(2px);
+    }
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dlg-head h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .dlg-close {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .dlg-close:hover {
+      background: #f0f3f9;
+      color: var(--ink);
+    }
+    .dlg-body {
+      padding: 18px 20px;
+    }
+    .dlg-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: #fafbfd;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+    dialog.qr-mode .dlg-body {
+      text-align: center;
+    }
+    dialog.qr-mode .dlg-foot {
+      justify-content: center;
+    }
+    dialog.verify-mode {
+      width: min(96vw, 880px);
+    }
+    dialog.verify-mode .dlg-body {
+      text-align: left;
+      padding: 14px 16px;
+    }
+    .verify-tip {
+      margin: 0 0 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--tint);
+      color: #1f4fb4;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .verify-stage {
+      position: relative;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      cursor: crosshair;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    #vframe {
+      display: block;
+      width: 100%;
+      max-height: 54vh;
+      object-fit: contain;
+      -webkit-user-drag: none;
+    }
+    .click-dot {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      margin: -11px 0 0 -11px;
+      border-radius: 50%;
+      border: 2.5px solid #2862e4;
+      background: #2862e44d;
+      pointer-events: none;
+      animation: vdot 0.45s ease-out forwards;
+    }
+    @keyframes vdot {
+      0% {
+        transform: scale(0.45);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+    }
+    .verify-controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .verify-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+    .verify-input-row input {
+      flex: 1;
+      min-width: 0;
+    }
+    .verify-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 10px 14px;
+      align-items: baseline;
+      font-size: 13.5px;
+    }
+    .detail-grid dt {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .detail-grid dd {
+      margin: 0;
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .detail-err {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bad-bg);
+      color: var(--bad-fg);
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .detail-shot {
+      margin-top: 10px;
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #f5f7fb;
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px;
+      align-self: start;
+    }
+    aside button {
+      justify-content: space-between;
+      width: 100%;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: #f1f4fa;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    aside button.on .pill {
+      background: #dce9ff;
+      color: var(--brand);
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 212px minmax(0, 1fr);
+      gap: 18px;
+    }
+    .row,
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .bar {
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .list {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1fr) 196px;
+      gap: 14px;
+      padding: 16px 10px;
+      align-items: center;
+      border-top: 1px solid #edf0f5;
+      overflow-wrap: anywhere;
+    }
+    .list.head {
+      border: 0;
+      padding-block: 11px;
+      background: #f7f9fd;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .head span:last-child,
+    .list > .row:last-child {
+      justify-self: end;
+    }
+    .list > .row:first-child {
+      flex-wrap: nowrap;
+    }
+    .list > .row:first-child > div {
+      min-width: 0;
+    }
+    .list > :nth-child(2) {
+      min-width: 0;
+    }
+    .list > .row:last-child {
+      gap: 6px;
+    }
+    .list button {
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+    .list button:first-child {
+      color: var(--brand);
+    }
+    .soft,
+    small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .badge {
+      border-radius: 6px;
+      background: #f1f3f7;
+      color: #50607a;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .badge.dot:before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.85;
+    }
+    .ok {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+    }
+    .bad {
+      background: var(--bad-bg);
+      color: var(--bad-fg);
+    }
+    .blue {
+      background: var(--tint);
+      color: #245fd0;
+    }
+    .warn {
+      background: #fff7e6;
+      color: #b45309;
+    }
+    .mismatch-tip {
+      font-size: 11px;
+      font-weight: 500;
+      color: #b45309;
+      background: #fff7e6;
+      border: 1px solid #fde68a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 4px;
+    }
+    .shot-card {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #f8faff;
+    }
+    .shot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .shot-head a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .shot-head a:hover {
+      text-decoration: underline;
+    }
+    .avatar,
+    .thumb {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: #edf2fb;
+      color: #456292;
+      border-radius: 50%;
+      object-fit: cover;
+      font-size: 16px;
+      font-weight: 600;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb {
+      border-radius: 8px;
+      width: 52px;
+      height: 64px;
+      border: 1px solid #e9eef6;
+      background: #f1f4fa;
+    }
+    .tag {
+      background: #181a20;
+      border-radius: 5px;
+      padding: 2px 6px;
+      color: white;
+      font-size: 11px;
+      font-weight: 500;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .xhs {
+      background: #f23053;
+    }
+    .empty {
+      text-align: center;
+      padding: 58px 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 7px;
+    }
+    .fill {
+      width: 100%;
+      margin: 0;
+    }
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--tint);
+      color: #1f4fb4;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    #drop {
+      border: 1.5px dashed #b8caf0;
+      border-radius: 12px;
+      background: #f8faff;
+      color: var(--brand);
+      text-align: center;
+      padding: 28px 14px;
+      cursor: pointer;
+      margin-bottom: 16px;
+      overflow-wrap: anywhere;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    #drop:hover,
+    #drop.over {
+      border-color: var(--brand);
+      background: #eef4ff;
+    }
+    #drop.compact {
+      padding: 14px;
+    }
+    .upload-bar {
+      width: min(320px, 85%);
+      height: 6px;
+      margin: 10px auto 0;
+      border-radius: 999px;
+      background: #dce8ff;
+      overflow: hidden;
+    }
+    .upload-bar > i {
+      display: block;
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+    .video-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fafbfd;
+      width: 100%;
+    }
+    .video-box video {
+      width: 120px;
+      height: 170px;
+      object-fit: contain;
+      background: #0f172a;
+      border-radius: 8px;
+      flex: none;
+    }
+    .video-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #preview {
+      margin: 14px 0;
+    }
+    #preview img {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 7px;
+      -webkit-user-drag: none;
+      display: block;
+      background: #f1f4fa;
+    }
+    .tile {
+      position: relative;
+      width: 156px;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .tile.target {
+      outline: 2.5px solid var(--brand);
+    }
+    .tile .row {
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .tile button {
+      flex: 1;
+      padding: 5px 3px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .tile i {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      background: #152137cc;
+      color: white;
+      font-style: normal;
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+    [data-view="post"] section {
+      max-width: 1020px;
+    }
+    .choices label {
+      padding: 7px 11px 7px 8px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fafbfd;
+      overflow-wrap: anywhere;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .choices label:has(:checked) {
+      background: var(--tint);
+      border-color: #9cbcff;
+    }
+    .choices input {
+      margin: 0;
+      width: 15px;
+      height: 15px;
+    }
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag-chip {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--tint);
+      color: var(--brand);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      padding: 16px 18px;
+    }
+    .card strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.2;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+    .snapshot {
+      margin-top: 12px;
+      padding: 18px 20px;
+    }
+    .snapshot .stats {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin-bottom: 0;
+      gap: 10px;
+    }
+    .snapshot .card {
+      padding: 10px 12px;
+      border: 0;
+      background: #f8faff;
+      border-radius: 10px;
+    }
+    .snapshot .card strong {
+      font-size: 20px;
+      margin-top: 4px;
+    }
+    .rank {
+      display: grid;
+      grid-template-columns: minmax(115px, 1fr) 2.2fr 44px;
+      gap: 14px;
+      align-items: center;
+      margin: 12px 0;
+      overflow-wrap: anywhere;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #eef2f8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4b83ff, #2862e4);
+      min-width: 0;
+      transition: width 0.25s ease;
+    }
+    .bar-fill.xhs {
+      background: linear-gradient(90deg, #ff5d78, #f23053);
+    }
+    .bar-fill.douyin {
+      background: linear-gradient(90deg, #3c4252, #181a20);
+    }
+    .rank b {
+      text-align: right;
+      font-size: 13.5px;
+    }
+    #notice {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 92vw;
+      background: #192742;
+      color: white;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px #101c362e;
+      z-index: 20;
+      pointer-events: none;
+    }
+    #notice.err {
+      background: #b83227;
+    }
+    #notice:empty {
+      display: none;
+    }
+    #qr {
+      width: 248px;
+      max-width: 100%;
+      display: block;
+      margin: 8px auto 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      image-rendering: pixelated;
+    }
+    #pic {
+      min-height: 248px;
+      display: grid;
+      place-items: center;
+    }
+    #pic[hidden] {
+      display: none;
+    }
+    #pic:empty:before {
+      content: "";
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--line);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #pic:empty:before {
+        animation: none;
+      }
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
+    .code-box {
+      background: #f6f8fc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      margin: 10px 0 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .api-list {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .api-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f8faff;
+      border: 1px solid #ecf0f7;
+      font-size: 13px;
+    }
+    .method-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+    }
+    .method-tag.post {
+      background: var(--tint);
+      color: var(--brand);
+    }
+    #auth {
+      max-width: 400px;
+      margin: 14vh auto;
+      padding: 32px;
+      box-shadow: 0 10px 32px #12274e0e;
+    }
+    #auth h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    #auth .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 18px;
+    }
+    #authErr {
+      color: var(--bad-fg);
+      background: var(--bad-bg);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 10px 0 0;
+    }
+    #authErr:empty {
+      display: none;
+    }
+    #auth button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 10px 14px;
+    }
+    svg {
+      width: 100%;
+      display: block;
+    }
+    code {
+      overflow-wrap: anywhere;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+    #pane {
+      min-width: 0;
+    }
+    #netBar {
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+    #netBar:empty {
+      display: none;
+    }
+    .net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      box-shadow: 0 1px 4px #12274e08;
+    }
+    .net-pill:hover {
+      border-color: #c5d9ff;
+      color: var(--brand);
+      background: var(--tint);
+    }
+    .net-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok-fg);
+      flex: none;
+    }
+    .net-alert {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--bad-bg);
+      border: 1px solid #f3c4bf;
+      color: var(--bad-fg);
+      font-size: 13px;
+    }
+    .net-alert strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    .net-alert small {
+      color: #9e2d23;
+      font-size: 12px;
+      display: block;
+    }
+    [data-view="help"] .bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      background: #f7f9fd;
+      border: 1px solid #edf1f8;
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 9px;
+    }
+    [data-view="help"] h2:not(:first-child) {
+      margin-top: 24px;
+    }
+    .snapshot .bar:last-child {
+      margin-bottom: 0;
+    }
+    @media (max-width: 1150px) {
+      .cols {
+        display: block;
+      }
+      aside {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      aside button {
+        width: auto;
+        gap: 8px;
+      }
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 980px) {
+      .list {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .list.head {
+        display: none;
+      }
+      .list > .row:last-child {
+        justify-self: start;
+        grid-column: 1/-1;
+      }
+      .list > small {
+        grid-column: 1/-1;
+      }
+      aside input {
+        width: 100%;
+      }
+    }
+    @media (max-width: 760px) {
+      #app:not([hidden]) {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column-reverse;
+      }
+      nav {
+        width: 100%;
+        position: static;
+        flex-direction: row;
+        padding: 6px 5px calc(6px + env(safe-area-inset-bottom));
+        gap: 2px;
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+      nav b {
+        display: none;
+      }
+      nav button,
+      nav .black,
+      nav button:last-child {
+        margin: 0;
+        flex: 1;
+        font-size: 11.5px;
+        padding: 5px 0;
+        flex-direction: column;
+        gap: 3px;
+        justify-content: center;
+        box-shadow: none;
+      }
+      main {
+        margin: 0;
+        padding: 16px 12px 24px;
+        overflow: auto;
+        flex: 1;
+        scroll-padding: 16px;
+      }
+      section,
+      .card,
+      aside {
+        padding: 14px;
+      }
+      .stats,
+      .snapshot .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .list {
+        gap: 9px;
+        padding: 14px 2px;
+      }
+      .list > :nth-child(2) {
+        max-width: 128px;
+      }
+      .list > .row:last-child {
+        width: 100%;
+      }
+      .list button {
+        flex: 1;
+      }
+      .list > small {
+        font-size: 12px;
+      }
+      h1 {
+        font-size: 20px;
+        margin-bottom: 14px;
+      }
+      button,
+      select,
+      input,
+      .btn {
+        padding: 8px 10px;
+      }
+      select {
+        padding-right: 28px;
+      }
+      .bar,
+      .row {
+        gap: 7px;
+      }
+      aside button {
+        font-size: 13px;
+      }
+      .card strong {
+        font-size: 21px;
+      }
+      #auth {
+        margin: 12vh 16px;
+        padding: 24px;
+      }
+      .tile {
+        width: calc(50% - 4px);
+      }
+      .tile img {
+        height: 120px;
+      }
+      .video-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .video-box video {
+        width: 100%;
+        height: 190px;
+      }
+      .rank {
+        grid-template-columns: minmax(105px, 1fr) 1fr 34px;
+        gap: 8px;
+      }
+      [data-view="help"] .bar {
+        padding: 10px;
+      }
+      .choices label {
+        width: 100%;
+      }
+      #tags {
+        min-width: 145px;
+      }
+      #at {
+        min-height: 40px;
+      }
+      .bar:has(#health) {
+        gap: 8px;
+      }
+      .bar:has(#health) button {
+        font-size: 13px;
+      }
+      #notice {
+        left: auto;
+        right: 12px;
+        transform: none;
+        top: 14px;
+        max-width: 58vw;
+        padding: 8px 11px;
+      }
+      [data-view="jobs"] .list > :nth-child(2) {
+        grid-column: 1/-1;
+        max-width: none;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      [data-view="jobs"] .list > :nth-child(2) br {
+        display: none;
+      }
+      [data-view="jobs"] .list > :first-child {
+        grid-column: 1/-1;
+      }
+      [data-view="jobs"] #search {
+        width: 100%;
+      }
+      [data-view="jobs"] .row:has(#method) select {
+        flex: 1;
+      }
+      dialog.verify-mode {
+        width: 96vw;
+      }
+      dialog.verify-mode .dlg-body {
+        padding: 12px;
+      }
+      #vframe {
+        max-height: 44vh;
+      }
+      .verify-input-row {
+        flex-wrap: wrap;
+      }
+      .verify-input-row input {
+        flex: 1 1 100%;
+        width: 100%;
+      }
+      .verify-input-row button {
+        flex: 1;
+      }
+      .verify-actions .row {
+        width: 100%;
+      }
+      .verify-actions button {
+        flex: 1;
+        font-size: 12.5px;
+        padding: 7px 8px;
+      }
+      .net-pill {
+        border-radius: 11px;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .net-alert button {
+        width: 100%;
+      }
+    }
+  </style>
+  <div role="status" id="notice"></div>
+  <section id="auth">
+    <form id="unlock">
+      <h2>发布工作台</h2>
+      <p class="sub">局域网本地控制台 · 请输入 state/web.key 访问密钥</p>
+      <input
+        class="fill"
+        id="key"
+        autocomplete="current-password"
+        type="password"
+        placeholder="控制台密钥"
+        required
+      />
+      <div id="authErr" role="alert"></div>
+      <button class="black">解锁工作台</button>
+    </form>
+  </section>
+  <div id="app" hidden>
+    <nav>
+      <b>发布工作台</b>
+      <button class="black" data-page="post">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>发布
+      </button>
+      <button data-page="accounts">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 3a4 4 0 1 0 .01 8A4 4 0 1 0 9.5 3M16 4a4 4 0 0 1 0 7M18 15a4 4 0 0 1 3 4v2" />
+        </svg>账号
+      </button>
+      <button data-page="jobs">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3" />
+        </svg>记录
+      </button>
+      <button data-page="stats">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20V10M12 20V4M20 20V7" />
+        </svg>数据
+      </button>
+      <button data-page="help">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4h18v16H3zM7 9l3 3-3 3M13 15h4" />
+        </svg>CLI
+      </button>
+      <button onclick="lockApp()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3" />
+        </svg>锁定
+      </button>
+    </nav>
+    <main>
+      <div id="netBar"></div>
+      <div id="pane"></div>
+    </main>
+  </div>
+  <dialog id="modal"></dialog>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"),
+      safeJson = (s, fallback = {}) => {
+        try {
+          return JSON.parse(s || "null") || fallback;
+        } catch {
+          return fallback;
+        }
+      },
+      date = (t) =>
+        t ? new Date(t * 1000).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false }) : "—",
+      shortDate = (t) => {
+        if (!t) return "—";
+        const parts = new Intl.DateTimeFormat("zh-CN", {
+          timeZone: "Asia/Shanghai",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).formatToParts(new Date(t * 1000));
+        const get = (type) => parts.find((p) => p.type === type)?.value || "";
+        return `${get("month")}-${get("day")} ${get("hour")}:${get("minute")}`;
+      },
+      platform = (p) => (p === "xhs" ? "小红书" : "抖音"),
+      nick = (a) => a.actual || a.name,
+      isPortrait = (p) => /^data:image\/(png|jpeg|webp);base64,/.test(p || ""),
+      tag = (p) => '<span class="tag ' + esc(p) + '">' + platform(p) + "</span>",
+      status = {
+        pending: "等待定时 / 待发",
+        running: "发布中",
+        submitted: "已发出",
+        failed: "发布失败",
+        unknown: "结果未知",
+        cancelled: "已取消",
+      },
+      jobStatusLabel = (j) => {
+        if (j.status === "submitted") {
+          const ts = j.submitted_at || j.due || j.created;
+          return ts ? "已发出 · " + shortDate(ts) : "已发出";
+        }
+        if (j.status === "pending") {
+          return j.method === "定时" && j.due ? "等待定时 · " + shortDate(j.due) : "待立即发出";
+        }
+        return status[j.status] || j.status;
+      },
+      kind = (k) => (k === "images" ? "图文" : "视频"),
+      badge = (s, c = "") => '<span class="badge ' + c + '">' + esc(s) + "</span>",
+      empty = (s) => '<div class="empty">' + s + "</div>",
+      options = (a) => a.map((x) => "<option>" + esc(x) + "</option>").join(""),
+      parseTags = (s) =>
+        String(s || "")
+          .trim()
+          .split(/[,，\s#]+/)
+          .filter(Boolean),
+      blank = () => ({
+        kind: "video",
+        media: [],
+        accounts: [],
+        access: "公开",
+        title: "",
+        body: "",
+        tags: "",
+        at: "",
+        cover: "",
+        thumb: "",
+        scheduled: false,
+      }),
+      mediaSrc = (id) => "/api/media/" + encodeURIComponent(id);
+
+    let authorizing = 0,
+      batching = false,
+      submitting = false,
+      pendingRefresh = false,
+      verifyActive = false,
+      verifySending = false,
+      verifyMask = false,
+      lastFrameSeq = 0,
+      lastFrameUrl = "",
+      netState = null,
+      netLoading = false;
+    let token = sessionStorage.getItem("key") || "",
+      state,
+      view = "accounts",
+      filter = "",
+      draft = false,
+      days = 7,
+      active = "",
+      loading = false,
+      timer,
+      form = { ...blank(), ...safeJson(localStorage.getItem("cn-form"), {}) },
+      uploading = false;
+
+    function toast(s, isErr = false) {
+      let el = $("notice");
+      el.textContent = s;
+      el.classList.toggle("err", !!isErr);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        el.textContent = "";
+        el.classList.remove("err");
+      }, isErr ? 3500 : 2500);
+    }
+
+    async function lockApp() {
+      sessionStorage.removeItem("key");
+      token = "";
+      try {
+        await fetch("/api/logout", { method: "POST" });
+      } catch {}
+      location.reload();
+    }
+
+    async function api(path, data) {
+      let r = await fetch("/api/" + path, {
+        headers: { Authorization: "Bearer " + token },
+        method: data ? "POST" : "GET",
+        body: data instanceof Blob ? data : data ? JSON.stringify(data) : undefined,
+      });
+      if (r.status === 401) {
+        sessionStorage.removeItem("key");
+        $("app").hidden = true;
+        $("auth").hidden = false;
+        token = "";
+      }
+      if (!r.ok) {
+        let msg = "请求失败 (" + r.status + ")";
+        try {
+          let payload = await r.json();
+          if (payload?.error) msg = payload.error;
+        } catch {}
+        throw Error(msg);
+      }
+      return (r.headers.get("Content-Type") || "").includes("json") ? r.json() : r.blob();
+    }
+
+    function uploadBlob(ext, blob, onProgress) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/media/" + ext);
+        xhr.setRequestHeader("Authorization", "Bearer " + token);
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
+        };
+        xhr.onload = () => {
+          if (xhr.status === 401) {
+            sessionStorage.removeItem("key");
+            $("app").hidden = true;
+            $("auth").hidden = false;
+            token = "";
+          }
+          try {
+            const payload = JSON.parse(xhr.responseText || "{}");
+            if (xhr.status >= 200 && xhr.status < 300) resolve(payload);
+            else reject(Error(payload.error || "上传失败 (" + xhr.status + ")"));
+          } catch {
+            reject(Error("上传失败 (" + xhr.status + ")"));
+          }
+        };
+        xhr.onerror = () => reject(Error("网络中断，上传失败"));
+        xhr.send(blob);
+      });
+    }
+
+    window.onunhandledrejection = (e) => {
+      e.preventDefault();
+      let msg = e.reason?.message || String(e.reason || "操作失败");
+      if (!$("auth").hidden && $("authErr")) $("authErr").textContent = msg;
+      toast(msg, true);
+      if ($("hint")) $("hint").textContent = msg;
+    };
+
+    function modal({ title, body, footer = "", qrMode = false }) {
+      $("notice").textContent = "";
+      const dlg = $("modal");
+      dlg.classList.toggle("qr-mode", qrMode);
+      dlg.innerHTML =
+        `<div class="dlg-head"><h2>${esc(title)}</h2><button type="button" class="dlg-close" aria-label="关闭" onclick="$('modal').close()">×</button></div>` +
+        `<div class="dlg-body">${body}</div>` +
+        `<div class="dlg-foot">${footer || '<button type="button" onclick="$(\'modal\').close()">关闭</button>'}</div>`;
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function stopQR(event) {
+      authorizing++;
+      let account = active;
+      active = "";
+      verifyActive = false;
+      lastFrameSeq = 0;
+      if ($("qr")) URL.revokeObjectURL($("qr").src);
+      if (lastFrameUrl) {
+        URL.revokeObjectURL(lastFrameUrl);
+        lastFrameUrl = "";
+      }
+      if (account && event?.type !== "pagehide") return api("stop-qr", { account }).catch(() => {});
+      if (account)
+        return fetch("/api/stop-qr", {
+          method: "POST",
+          keepalive: true,
+          headers: { Authorization: "Bearer " + token },
+          body: JSON.stringify({ account }),
+        });
+    }
+    $("modal").onclose = () => {
+      stopQR();
+      $("modal").classList.remove("qr-mode", "verify-mode");
+      $("modal").replaceChildren();
+    };
+    window.addEventListener("pagehide", stopQR);
+    window.addEventListener("beforeunload", (e) => {
+      if (uploading) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    function mapImageClick(img, clientX, clientY) {
+      const rect = img.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      const nw = img.naturalWidth || 1440;
+      const nh = img.naturalHeight || 960;
+      const boxRatio = rect.width / rect.height;
+      const imgRatio = nw / nh;
+      let drawW = rect.width,
+        drawH = rect.height,
+        offX = 0,
+        offY = 0;
+      if (imgRatio > boxRatio) {
+        drawH = rect.width / imgRatio;
+        offY = (rect.height - drawH) / 2;
+      } else if (imgRatio < boxRatio) {
+        drawW = rect.height * imgRatio;
+        offX = (rect.width - drawW) / 2;
+      }
+      const x = clientX - rect.left - offX;
+      const y = clientY - rect.top - offY;
+      if (x < 0 || y < 0 || x > drawW || y > drawH) return null;
+      return {
+        rx: Math.max(0, Math.min(1, x / drawW)),
+        ry: Math.max(0, Math.min(1, y / drawH)),
+      };
+    }
+
+    function enterVerifyUI(statusText) {
+      const dlg = $("modal");
+      verifyActive = true;
+      verifyMask = true;
+      lastFrameSeq = 0;
+      dlg.classList.remove("qr-mode");
+      dlg.classList.add("verify-mode");
+      const h2 = dlg.querySelector(".dlg-head h2");
+      if (h2) h2.textContent = "远程身份验证";
+      const body = dlg.querySelector(".dlg-body");
+      if (body) {
+        body.innerHTML =
+          '<p class="verify-tip">请直接点击画面选择验证方式（推荐先点『验证登录密码』或『接收短信验证码』），输入后点发送</p>' +
+          '<div class="verify-stage" id="vstage"><img id="vframe" alt="实时验证画面"></div>' +
+          '<div class="verify-controls">' +
+          '<form class="verify-input-row" onsubmit="event.preventDefault();sendVerifyText(false)">' +
+          '<input id="vinput" type="password" autocomplete="off" spellcheck="false" placeholder="输入登录密码或短信验证码（默认遮罩，绝不记录日志）">' +
+          '<button type="button" id="vmaskBtn" onclick="toggleVerifyMask()">显示</button>' +
+          '<button type="submit" class="black" id="vsendBtn">发送到页面</button>' +
+          "</form>" +
+          '<div class="verify-actions">' +
+          '<div class="row">' +
+          '<button type="button" onclick="sendInteract({action:\'key\',key:\'Enter\'})">回车确认</button>' +
+          '<button type="button" onclick="sendInteract({action:\'key\',key:\'Backspace\'})">退格</button>' +
+          '<button type="button" onclick="sendInteract({action:\'refresh\'})">刷新画面</button>' +
+          "</div>" +
+          '<span id="hint" class="soft" style="font-size:12.5px">' +
+          esc(statusText || "等待用户完成验证…") +
+          "</span></div></div>";
+      }
+      const foot = dlg.querySelector(".dlg-foot");
+      if (foot) {
+        foot.innerHTML = '<button type="button" id="qrCancel" onclick="$(\'modal\').close()">取消</button>';
+      }
+      const frame = $("vframe");
+      if (frame) {
+        frame.onclick = (e) => handleVerifyClick(e);
+      }
+    }
+
+    function toggleVerifyMask() {
+      verifyMask = !verifyMask;
+      const inp = $("vinput");
+      const btn = $("vmaskBtn");
+      if (inp) inp.type = verifyMask ? "password" : "text";
+      if (btn) btn.textContent = verifyMask ? "显示" : "隐藏";
+    }
+
+    async function loadVerifyFrame(key, seq) {
+      if (!key || !verifyActive || active !== key) return;
+      try {
+        const b = await api("qr-frame/" + key + "?seq=" + seq);
+        if (!b.size || active !== key || !$("vframe")) return;
+        const url = URL.createObjectURL(b);
+        $("vframe").src = url;
+        if (lastFrameUrl) URL.revokeObjectURL(lastFrameUrl);
+        lastFrameUrl = url;
+        lastFrameSeq = seq;
+      } catch {}
+    }
+
+    function showClickDot(clientX, clientY) {
+      const stage = $("vstage");
+      if (!stage) return;
+      const sr = stage.getBoundingClientRect();
+      const dot = document.createElement("span");
+      dot.className = "click-dot";
+      dot.style.left = clientX - sr.left + "px";
+      dot.style.top = clientY - sr.top + "px";
+      stage.appendChild(dot);
+      setTimeout(() => dot.remove(), 460);
+    }
+
+    async function handleVerifyClick(e) {
+      const img = $("vframe");
+      if (!img || !active || !verifyActive) return;
+      const mapped = mapImageClick(img, e.clientX, e.clientY);
+      if (!mapped) return;
+      showClickDot(e.clientX, e.clientY);
+      await sendInteract({ action: "click", rx: mapped.rx, ry: mapped.ry });
+    }
+
+    async function sendVerifyText(pressEnter = false) {
+      const inp = $("vinput");
+      if (!inp || !active || !verifyActive) return;
+      const text = inp.value;
+      if (!text) return toast("请输入验证码或密码", true);
+      // Immediately clear sensitive input from DOM before sending over network
+      inp.value = "";
+      await sendInteract({ action: "type", text, press_enter: pressEnter });
+    }
+
+    async function sendInteract(payload) {
+      if (!active || !verifyActive || verifySending) return;
+      verifySending = true;
+      const k = active;
+      try {
+        const res = await api("login-interact", { account: k, ...payload });
+        if (active === k && res?.verify && res?.busy && res?.frame_seq) {
+          await loadVerifyFrame(k, res.frame_seq);
+        }
+        if (!res?.verify || !res?.busy) {
+          await refresh();
+        }
+      } finally {
+        verifySending = false;
+      }
+    }
+
+    function renderNetBar() {
+      const el = $("netBar");
+      if (!el || !token) return;
+      if (!netState) {
+        el.innerHTML = netLoading
+          ? '<span class="net-pill"><span class="net-dot" style="background:#85acff"></span>正在检测出口 IP 与代理状态…</span>'
+          : "";
+        return;
+      }
+      const n = netState;
+      if (n.risk || !n.is_mainland_cn) {
+        const detail = [
+          n.effective_ip ? `当前出口 ${n.effective_ip}` : "出口 IP 未知",
+          n.location || "",
+          n.proxy_mode ? `（${n.proxy_mode}）` : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        el.innerHTML =
+          `<div class="net-alert" role="alert"><div><strong>⚠️ 检测到海外/全局代理出口，请检查服务器代理后再扫码或发布</strong>` +
+          `<small>${esc(n.warning || detail)}</small></div>` +
+          `<button type="button" class="danger" ${netLoading ? "disabled" : ""} onclick="loadNetwork(true)">${netLoading ? "检测中…" : "重新检测"}</button></div>`;
+      } else {
+        const label = `${n.short_location || n.location || "中国大陆"} · ${n.effective_ip}（${n.proxy_mode === "直连隔离" ? "直连" : n.proxy_mode}）`;
+        const tip = `Chrome 通道：${n.chrome_proxy_policy || "直连"} | 检测时间：${n.checked_str || ""}（点击刷新）`;
+        el.innerHTML =
+          `<button type="button" class="net-pill" title="${esc(tip)}" ${netLoading ? "disabled" : ""} onclick="loadNetwork(true)">` +
+          `<span class="row" style="gap:7px"><span class="net-dot"></span><span>${esc(label)}</span></span>` +
+          `<small>${netLoading ? "刷新中…" : "↻ 刷新"}</small></button>`;
+      }
+    }
+
+    async function loadNetwork(force = false) {
+      if (!token || netLoading) return;
+      netLoading = true;
+      renderNetBar();
+      try {
+        netState = await api("network" + (force ? "?refresh=1" : ""));
+      } catch {
+        if (force) toast("出口 IP 检测失败", true);
+      } finally {
+        netLoading = false;
+        renderNetBar();
+      }
+    }
+
+    async function refresh() {
+      if (!token) return;
+      if (loading) {
+        pendingRefresh = true;
+        return;
+      }
+      loading = true;
+      try {
+        state = await api("state");
+        sessionStorage.setItem("key", token);
+        $("key").value = "";
+        if ($("authErr")) $("authErr").textContent = "";
+        $("auth").hidden = true;
+        $("app").hidden = false;
+        if (!netState && !netLoading) loadNetwork(false);
+        if (!state.drafts) state.drafts = [];
+        if (!$("pane").innerHTML) go(view);
+        else if (view === "accounts") accountRows();
+        else if (view === "jobs" && $("rows")) records();
+        else if (view === "stats") dashboard();
+        let a = state.accounts[active] || state.authorizations?.[active];
+        if (a && $("modal").open) {
+          if (a.busy && a.verify) {
+            if (!verifyActive) enterVerifyUI(a.status);
+            if ($("hint")) $("hint").textContent = a.status;
+            if (a.frame_seq && a.frame_seq !== lastFrameSeq) {
+              await loadVerifyFrame(active, a.frame_seq);
+            }
+          } else if ($("hint")) {
+            $("hint").textContent = a.status;
+            if (!a.busy) {
+              verifyActive = false;
+              const cancelBtn = $("qrCancel");
+              if (cancelBtn) cancelBtn.textContent = "关闭";
+              if (a.status === "登录有效") {
+                if ($("pic")) $("pic").hidden = true;
+                if (view === "accounts") accounts();
+                $("modal").close();
+                toast(nick(a) + " 登录有效");
+              } else if (a.screenshot) {
+                const shotUrl = "/api/debug/" + encodeURIComponent(a.screenshot);
+                const targetBox = $("pic") || $("vstage");
+                if (targetBox) {
+                  targetBox.hidden = false;
+                  targetBox.style.background = "transparent";
+                  targetBox.style.border = "0";
+                  targetBox.innerHTML =
+                    `<div class="shot-card" style="width:100%;text-align:left"><div class="shot-head"><span>现场调试截图</span><a href="${shotUrl}" target="_blank" rel="noopener">新窗口查看原图</a></div>` +
+                    `<img class="detail-shot" src="${shotUrl}" alt="扫码现场调试截图">` +
+                    (a.page_hint ? `<p class="soft" style="margin:8px 0 0;font-size:12px">页面提示：${esc(a.page_hint)}</p>` : "") +
+                    `</div>`;
+                }
+              } else if ($("pic")) {
+                $("pic").hidden = true;
+              }
+            } else if (a.qr && !$("qr")) {
+              let k = active,
+                b = await api("qr/" + k);
+              if (b.size && active === k && $("pic"))
+                $("pic").innerHTML = '<img id="qr" src="' + URL.createObjectURL(b) + '" alt="扫码登录二维码">';
+            }
+          }
+        }
+      } finally {
+        loading = false;
+        if (pendingRefresh) {
+          pendingRefresh = false;
+          refresh();
+        }
+      }
+    }
+
+    $("unlock").onsubmit = (e) => {
+      e.preventDefault();
+      if ($("authErr")) $("authErr").textContent = "";
+      token = $("key").value.trim();
+      refresh();
+    };
+
+    document.querySelectorAll("[data-page]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          go(b.dataset.page);
+          if (["jobs", "accounts", "stats"].includes(view)) refresh();
+        }),
+    );
+
+    function go(v) {
+      $("notice").textContent = "";
+      view = v;
+      $("pane").dataset.view = v;
+      $("pane").scrollTop = 0;
+      document.querySelectorAll("[data-page]").forEach((b) => b.classList.toggle("on", b.dataset.page === v));
+      $("pane").innerHTML =
+        "<h1>" +
+        {
+          accounts: "账号管理",
+          jobs: "发布记录与草稿",
+          post: "发布中心",
+          stats: "数据仪表盘",
+          help: "CLI 与接入",
+        }[v] +
+        '</h1><div id="page"></div>';
+      ({ accounts, post, jobs, stats: dashboard, help })[v]();
+      scrollTo(0, 0);
+    }
+
+    function accounts() {
+      let q = $("search")?.value || "",
+        h = $("health")?.value || "全部状态";
+      $("page").innerHTML =
+        `<div class="cols"><aside><input id="search" placeholder="搜索账号名称" oninput="accountRows()">${["", "xhs", "douyin"]
+          .map(
+            (p) =>
+              `<button class="${filter === p ? "on" : ""}" onclick="filter='${p}';accounts()"><span>${p ? platform(p) : "全部平台"}</span><span class="pill">${Object.values(state.accounts).filter((a) => !p || a.platform === p).length}</span></button>`,
+          )
+          .join("")}</aside><section><div class="bar"><select id="health" onchange="accountRows()">${options(["全部状态", "正常", "待登录", "失效"])}</select><div class="row"><button id="batch" onclick="batch('check')">一键检测</button><button class="black" onclick="add()">＋ 授权账号</button></div></div><div class="list head soft"><span>账号信息</span><span>登录状态</span><span>最近检测时间</span><span>操作</span></div><div id="rows"></div></section></div>`;
+      $("search").value = q;
+      $("health").value = h;
+      accountRows();
+    }
+
+    function updateBatch() {
+      let count = Object.values(state.accounts).filter((a) => a.busy).length;
+      if (!$("batch")) return;
+      $("batch").disabled = batching || !!count;
+      $("batch").textContent = count
+        ? (view === "stats" ? "更新中" : "检测中") + " " + count
+        : view === "stats"
+          ? "刷新数据"
+          : "一键检测";
+    }
+
+    function accountRows() {
+      updateBatch();
+      const q = ($("search")?.value || "").trim().toLowerCase();
+      $("rows").innerHTML =
+        Object.entries(state.accounts)
+          .map(([k, a]) => {
+            const stText = a.status || "";
+            let s =
+              stText === "登录有效"
+                ? "正常"
+                : !a.checked || stText === "已取消扫码" || (!a.actual && stText.includes("登录失效"))
+                  ? "待登录"
+                  : "失效";
+            if (
+              (filter && filter !== a.platform) ||
+              (q && !(nick(a) + " " + a.name + " " + k).toLowerCase().includes(q)) ||
+              ($("health").selectedIndex && $("health").value !== s)
+            )
+              return "";
+            const badgeCls = a.busy ? "blue dot" : s === "正常" ? "ok dot" : s === "失效" ? "bad dot" : "dot";
+            return `<div class="list"><div class="row"><span class="avatar">${isPortrait(a.portrait) ? '<img referrerpolicy="no-referrer" src="' + esc(a.portrait) + '" alt="账号头像">' : esc(Array.from(nick(a))[0])}</span><div><b>${esc(nick(a))}</b><br>${tag(a.platform)} <small>${esc(k)}</small></div></div><div title="${esc(stText)}">${badge(a.busy ? stText : s, badgeCls)}</div><small>${date(a.checked)}</small><div class="row"><button ${a.busy ? "disabled" : ""} onclick="act('login-qr','${esc(k)}')">扫码</button><button ${a.busy ? "disabled" : ""} onclick="act('check','${esc(k)}')">检测</button><button class="danger" ${a.busy ? "disabled" : ""} onclick="act('delete','${esc(k)}')">移除</button></div></div>`;
+          })
+          .join("") || empty("暂无符合条件的账号");
+    }
+
+    function add() {
+      modal({
+        title: "授权账号",
+        body:
+          '<div class="field"><label class="field-label" for="platform">选择平台</label><select class="fill" id="platform"><option value="douyin">抖音</option><option value="xhs">小红书</option></select></div>' +
+          '<div class="field" style="margin-bottom:0"><label class="field-label" for="note">本地备注名（可选）</label><input class="fill" id="note" placeholder="扫码成功后将自动同步真实昵称与头像"></div>',
+        footer:
+          '<button type="button" onclick="$(\'modal\').close()">关闭</button><button type="button" class="black" onclick="authorize()">开始扫码</button>',
+      });
+    }
+
+    function qrDialog(name) {
+      modal({
+        title: name,
+        body: '<div id="pic"></div><p id="hint" class="soft" style="margin:6px 0 0">正在生成二维码，请稍候…</p>',
+        footer: '<button type="button" id="qrCancel" onclick="$(\'modal\').close()">取消扫码</button>',
+        qrMode: true,
+      });
+    }
+
+    async function authorize() {
+      let p = $("platform").value,
+        name = $("note").value,
+        seq = ++authorizing;
+      qrDialog(platform(p) + "扫码授权");
+      let r = await api("authorize", { platform: p, name });
+      if (seq !== authorizing || !$("modal").open) {
+        await api("stop-qr", { account: r.account });
+        return;
+      }
+      active = r.account;
+      filter = "";
+      accounts();
+      await refresh();
+    }
+
+    async function act(action, k) {
+      let a = state.accounts[k];
+      if (!a) return;
+      if (action === "delete" && !confirm("移除账号？历史记录和本地登录资料将保留。")) return;
+      if (a.busy) return toast("请等待检测结束");
+      await api(action, { account: k });
+      if (action === "login-qr") {
+        active = k;
+        qrDialog(nick(a));
+      }
+      if (action === "delete") {
+        state = await api("state");
+        accounts();
+      } else await refresh();
+    }
+
+    async function batch(action) {
+      if (batching) return;
+      batching = true;
+      updateBatch();
+      try {
+        for (let [account, a] of Object.entries(state.accounts)) if (!a.busy) await api(action, { account });
+        toast(action === "metrics" ? "正在读取各账号后台数据" : "正在逐个检测账号");
+      } finally {
+        batching = false;
+        await refresh();
+      }
+    }
+
+    function save() {
+      localStorage.setItem("cn-form", JSON.stringify(form));
+    }
+
+    function clearForm() {
+      if (!confirm("清空当前编辑内容？")) return;
+      form = blank();
+      save();
+      post();
+    }
+
+    function switchKind(k) {
+      if (uploading) return toast("请等待上传完成");
+      if (form.kind === k) return;
+      if (form.media.length && !confirm("切换类型将清空当前素材，继续？")) return;
+      Object.assign(form, { kind: k, media: [], cover: "", thumb: "" });
+      save();
+      post();
+    }
+
+    function chooseAccounts() {
+      form.accounts = [...document.querySelectorAll(".choices input:checked")].map((x) => x.value);
+      save();
+    }
+
+    function resetCover() {
+      form.cover = "";
+      save();
+      showCover();
+    }
+
+    function showCover() {
+      if (!$("coverRow")) return;
+      let id = form.cover || form.thumb;
+      $("coverRow").innerHTML =
+        (id ? '<img class="thumb" data-file="' + esc(id) + '" src="' + mediaSrc(id) + '" alt="视频封面">' : "") +
+        '<label class="btn">自定义封面<input hidden type="file" accept="image/jpeg,image/png" onchange="upload(this.files,true)"></label>' +
+        (form.cover ? '<button type="button" onclick="resetCover()">恢复默认</button>' : "") +
+        "<small>默认抽帧仅作记录预览</small>";
+    }
+
+    function renderTagChips() {
+      if (!$("tagChips")) return;
+      const items = parseTags(form.tags);
+      $("tagChips").innerHTML = items.map((t) => '<span class="tag-chip">#' + esc(t) + "</span>").join("");
+    }
+
+    function post() {
+      // Drop stale accounts that were deleted since last localStorage save.
+      form.accounts = (form.accounts || []).filter((k) => state.accounts[k]);
+      save();
+      let video = form.kind === "video";
+      let hasVideo = video && form.media.length > 0;
+      $("page").innerHTML =
+        `<section>${
+          form.draftId
+            ? `<div class="banner"><span>正在编辑草稿 #${esc(form.draftId)}</span><button type="button" class="ghost" style="padding:4px 8px" onclick="clearForm()">新建作品</button></div>`
+            : ""
+        }<div class="bar"><div class="row"><button type="button" class="${video ? "black" : ""}" onclick="switchKind('video')">视频发布</button><button type="button" class="${video ? "" : "black"}" onclick="switchKind('images')">图文发布</button></div><div class="row"><small>自动保存于本浏览器</small>${form.title || form.body || form.media.length ? '<button type="button" class="ghost" style="padding:4px 8px;font-size:13px" onclick="clearForm()">清空</button>' : ""}</div></div>
+ <div class="field"><span class="field-label">发布账号</span><div class="row choices">${Object.entries(state.accounts)
+   .map(
+     ([k, a]) =>
+       `<label><input type="checkbox" value="${esc(k)}" ${form.accounts.includes(k) ? "checked" : ""} onchange="chooseAccounts()">${tag(a.platform)} <span>${esc(nick(a))}</span></label>`,
+   )
+   .join("") || '<small>暂无账号，请先在账号管理中授权</small>'}</div></div>
+ <div class="field"><span class="field-label">${video ? "视频素材" : "图文素材"}</span>
+ <div id="preview" class="row" style="margin-top:0">${form.media
+   .map((f, i) =>
+     video
+       ? `<div class="video-box"><video controls playsinline preload="metadata" data-file="${esc(f)}" src="${mediaSrc(f)}"></video><div class="video-meta"><b>已上传 MP4 视频</b><small>支持原生分段播放与拖动进度条</small><div class="row"><button type="button" onclick="$('file').click()">更换视频</button><button type="button" class="danger" onclick="move(0,null)">删除</button></div></div></div>`
+       : `<div class="tile" data-index="${i}" draggable="true"><img draggable="false" data-file="${esc(f)}" src="${mediaSrc(f)}" alt="图文 ${i + 1}"><i>${i + 1}</i><div class="row"><button type="button" aria-label="前移" ${i ? "" : "disabled"} onclick="move(${i},-1)">←</button><button type="button" aria-label="后移" ${i + 1 < form.media.length ? "" : "disabled"} onclick="move(${i},1)">→</button><button type="button" class="danger" onclick="move(${i},null)">删除</button></div></div>`,
+   )
+   .join("")}</div>
+ <input hidden type="file" id="file" accept="${video ? "video/mp4" : "image/jpeg,image/png"}" ${video ? "" : "multiple"} onchange="upload(this.files)"><div id="drop" class="${hasVideo ? "compact" : ""}" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="$('file').click()"><b>＋　${hasVideo ? "点击或拖入替换视频" : "点击选择或拖入" + (video ? "视频" : "多张图片")}</b><br><small>${video ? "MP4 · 最大 2 GB" : "JPG / PNG · 拖动图片调整顺序"}</small></div>
+ ${video ? '<div class="row" id="coverRow" style="margin-top:10px"></div>' : ""}</div>
+ <div class="field"><label class="field-label" for="title">作品标题</label><input id="title" class="fill" placeholder="填写作品标题"></div>
+ <div class="field"><label class="field-label" for="body">作品正文</label><textarea class="fill" rows="5" id="body" placeholder="写下作品内容"></textarea></div>
+ <div class="field"><label class="field-label" for="tags">话题标签</label><div class="row"><button type="button" onclick="addTagPrefix()">＃ 话题</button><input style="flex:1" id="tags" placeholder="多个话题用逗号、空格或 # 分隔"></div><div class="tag-chips" id="tagChips"></div></div>
+ <div class="field"><span class="field-label">发布设置</span><div class="row"><select id="access">${options(["公开", "私密", "仅好友"])}</select><select id="method"><option>立即发布</option><option>定时发布</option></select><span id="atWrap" class="row"><input type="datetime-local" id="at"><small>北京时间</small></span></div></div>
+ <div class="bar" style="margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line)"><button type="button" onclick="submitPost(true)">存草稿</button><button type="button" class="black" onclick="submitPost(false)">确认发布</button></div></section>`;
+      for (let k of ["title", "body", "tags", "at", "access"]) {
+        $(k).value = form[k] || "";
+        $(k).oninput = () => {
+          form[k] = $(k).value;
+          save();
+          if (k === "tags") renderTagChips();
+        };
+      }
+      renderTagChips();
+      $("method").selectedIndex = form.at || form.scheduled ? 1 : 0;
+      $("method").onchange = () => {
+        form.scheduled = !!$("method").selectedIndex;
+        $("atWrap").hidden = !form.scheduled;
+        $("at").hidden = !form.scheduled;
+        if (!form.scheduled) form.at = $("at").value = "";
+        save();
+      };
+      $("method").onchange();
+      bindSort();
+      const dz = $("drop");
+      dz.ondragover = (e) => {
+        e.preventDefault();
+        dz.classList.add("over");
+      };
+      dz.ondragleave = () => dz.classList.remove("over");
+      dz.ondrop = (e) => {
+        e.preventDefault();
+        dz.classList.remove("over");
+        upload(e.dataTransfer.files);
+      };
+      showCover();
+    }
+
+    function addTagPrefix() {
+      const el = $("tags");
+      const v = el.value.trimEnd();
+      el.value = v ? (v.endsWith("#") ? v : v + " #") : "#";
+      el.oninput();
+      el.focus();
+    }
+
+    function bindSort() {
+      let from = null;
+      function mark(tile) {
+        document.querySelectorAll(".tile.target").forEach((el) => el.classList.remove("target"));
+        if (tile && from !== null) tile.classList.add("target");
+      }
+      function drop(tile) {
+        mark(null);
+        if (tile && from !== null) {
+          let to = Number(tile.dataset.index);
+          form.media.splice(to, 0, form.media.splice(from, 1)[0]);
+          save();
+          post();
+        }
+        from = null;
+      }
+      for (let tile of document.querySelectorAll(".tile")) {
+        tile.ondragstart = (e) => {
+          from = Number(tile.dataset.index);
+          e.dataTransfer.setData("text/plain", String(from));
+        };
+        tile.ondragover = (e) => {
+          e.preventDefault();
+          mark(tile);
+        };
+        tile.ondrop = (e) => {
+          e.preventDefault();
+          drop(tile);
+        };
+        tile.ondragend = () => drop(null);
+        let target = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest(".tile");
+        tile.onpointerdown = (e) => {
+          if (e.pointerType !== "mouse" && !e.target.closest("button")) {
+            from = Number(tile.dataset.index);
+            tile.setPointerCapture(e.pointerId);
+          }
+        };
+        tile.onpointermove = (e) => {
+          if (tile.hasPointerCapture(e.pointerId)) mark(target(e));
+        };
+        tile.onpointerup = (e) => {
+          if (tile.hasPointerCapture(e.pointerId) && from !== null) drop(target(e));
+        };
+        tile.onpointercancel = (e) => {
+          if (e.pointerType !== "mouse") drop(null);
+        };
+      }
+    }
+
+    function move(i, n) {
+      if (n === null) {
+        form.media.splice(i, 1);
+        if (form.kind === "video") form.thumb = form.cover = "";
+      } else if (form.media[i + n]) [form.media[i], form.media[i + n]] = [form.media[i + n], form.media[i]];
+      save();
+      post();
+    }
+
+    function extractThumb(file, original, id) {
+      const objUrl = URL.createObjectURL(file);
+      const v = document.createElement("video");
+      v.muted = true;
+      v.preload = "auto";
+      const cleanup = () => URL.revokeObjectURL(objUrl);
+      v.onerror = cleanup;
+      v.onloadeddata = () => {
+        try {
+          if (!v.videoWidth || !v.videoHeight) return cleanup();
+          let c = document.createElement("canvas");
+          c.width = 256;
+          c.height = Math.max(1, Math.round((256 * v.videoHeight) / v.videoWidth));
+          c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+          c.toBlob(async (b) => {
+            cleanup();
+            if (!b) return;
+            try {
+              let r = await uploadBlob("jpg", b);
+              if (form === original && original.media[0] === id) {
+                original.thumb = r.file;
+                save();
+                if (view === "post") showCover();
+              }
+            } catch {}
+          }, "image/jpeg");
+        } catch {
+          cleanup();
+        }
+      };
+      v.src = objUrl;
+    }
+
+    async function upload(files, cover = false) {
+      if (uploading || !files?.length) return;
+      uploading = true;
+      let original = form;
+      try {
+        for (let f of files) {
+          let video = !cover && original.kind === "video";
+          if (video ? !/\.mp4$/i.test(f.name) : !/[.](jpeg|jpg|png)$/i.test(f.name)) throw Error("素材格式不支持");
+          const setProgress = (pct) => {
+            if (!cover && $("drop")) {
+              $("drop").innerHTML =
+                `<b>正在上传 ${esc(f.name)} · ${pct}%</b><div class="upload-bar"><i style="width:${pct}%"></i></div>`;
+            }
+          };
+          setProgress(0);
+          let ext = video ? "mp4" : f.type === "image/png" || /\.png$/i.test(f.name) ? "png" : "jpg";
+          let r = await uploadBlob(ext, f, setProgress);
+          let id = r.file;
+          if (cover) {
+            original.cover = id;
+            save();
+          } else if (video) {
+            original.media = [id];
+            original.thumb = "";
+            save();
+            extractThumb(f, original, id);
+            break;
+          } else {
+            original.media.push(id);
+            save();
+          }
+        }
+      } finally {
+        uploading = false;
+        save();
+        if (view === "post") cover ? showCover() : post();
+      }
+    }
+
+    async function submitPost(d) {
+      if (submitting) return;
+      if (uploading) return toast("请等待素材上传完成");
+      form.accounts = (form.accounts || []).filter((k) => state.accounts[k]);
+      if (!d && (!form.accounts.length || !form.media.length || !form.title.trim()))
+        return toast("请选择账号、上传素材并填写标题", true);
+      if (!d && form.at && Date.parse(form.at + "+08:00") <= Date.now()) return toast("请选择未来的北京时间", true);
+      if (!d && form.scheduled && !form.at) return toast("请选择定时时间", true);
+      if (
+        !d &&
+        !confirm(
+          "确认" +
+            (form.at ? "定时于 " + form.at.replace("T", " ") + "（北京时间）" : "立即") +
+            "向 " +
+            form.accounts.length +
+            " 个账号发布？",
+        )
+      )
+        return;
+      submitting = true;
+      try {
+        let data = { ...form };
+        if (!d) {
+          delete data.draftId;
+          delete data.draftVersion;
+        }
+        let res = await api(d ? "draft" : "publish", data);
+        if (d && res?.conflict) {
+          if (!confirm("该草稿已在其他设备修改或删除，是否另存为新草稿？")) return;
+          delete data.draftId;
+          delete data.draftVersion;
+          res = await api("draft", data);
+        }
+        form = blank();
+        save();
+        draft = d;
+        state = await api("state");
+        go("jobs");
+        toast(d ? "已暂存" : "已加入队列");
+      } finally {
+        submitting = false;
+      }
+    }
+
+    function jobs() {
+      const statusOpts = draft
+        ? '<option value="">全部状态</option><option value="draft">暂存</option>'
+        : '<option value="">全部状态</option>' +
+          Object.entries(status)
+            .map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`)
+            .join("");
+      $("page").innerHTML =
+        `<section><div class="bar"><div class="row"><button type="button" class="${draft ? "" : "black"}" onclick="draft=false;jobs()">发布记录</button><button type="button" class="${draft ? "black" : ""}" onclick="draft=true;jobs()">草稿箱 · <span id="draftCount">${state.drafts.length}</span></button></div><input id="search" oninput="records()" placeholder="搜索作品标题"></div><div class="row"><select id="type" onchange="records()">${options(["全部类型", "视频", "图文"])}</select><select id="status" onchange="records()">${statusOpts}</select><select id="method" onchange="records()">${options(["全部方式", "立即", "定时"])}</select></div><br><div id="rows"></div></section>`;
+      records();
+    }
+
+    function jobBadgeClass(j) {
+      if (draft) return "blue";
+      if (j.status === "submitted") return "ok dot";
+      if (["unknown", "failed"].includes(j.status)) return "bad dot";
+      if (j.status === "cancelled") return "";
+      return "blue dot";
+    }
+
+    function jobTimeCell(j) {
+      if (draft) return "更新 " + date(j.updated);
+      if (j.status === "submitted") {
+        const emitTs = j.submitted_at || j.due || j.created;
+        if (j.method === "定时") {
+          return "原计划 " + shortDate(j.due) + "<br>实发 " + shortDate(emitTs);
+        }
+        return "创建 " + shortDate(j.created) + "<br>实发 " + shortDate(emitTs);
+      }
+      if (j.status === "pending" && j.method === "定时") {
+        return "创建 " + shortDate(j.created) + "<br>预计 " + shortDate(j.due) + "（未发出）";
+      }
+      return "创建 " + shortDate(j.created) + "<br>排期 " + shortDate(j.due);
+    }
+
+    function records() {
+      $("draftCount").textContent = state.drafts.length;
+      const q = ($("search")?.value || "").trim().toLowerCase();
+      const statusVal = $("status")?.value || "";
+      $("rows").innerHTML =
+        (draft ? state.drafts : state.jobs)
+          .map((j) => {
+            let f = safeJson(draft ? j.data : j.form, {}),
+              t = kind(j.kind || f.kind),
+              sLabel = draft ? "暂存" : jobStatusLabel(j),
+              m = j.method || (f.at ? "定时" : "立即"),
+              title = j.title || f.title || "未命名",
+              img = f.cover || f.thumb || (t === "图文" && f.media?.[0]),
+              shotName = !draft ? j.screenshot || (j.detail || "").match(/现场截图：([a-z0-9_-]+\.png)/i)?.[1] || "" : "";
+            if (
+              (q && !title.toLowerCase().includes(q)) ||
+              ($("type").selectedIndex && $("type").value !== t) ||
+              ($("method").selectedIndex && $("method").value !== m) ||
+              (statusVal && (draft ? statusVal !== "draft" : j.status !== statusVal))
+            )
+              return "";
+            return `<div class="list"><div class="row">${img ? `<img class="thumb" data-file="${esc(img)}" src="${mediaSrc(img)}" alt="作品封面">` : '<span class="thumb">▶</span>'}<div><b>${esc(title)}</b><br>${badge(t)} <small>${esc(m)}${shotName ? " · 含现场截图" : ""}</small></div></div><div>${draft ? (f.accounts || []).length + " 个账号" : tag(j.platform) + " " + esc(state.accounts[j.account]?.actual || j.name)}<br>${badge(sLabel, jobBadgeClass(j))}</div><small>${jobTimeCell(j)}</small><div class="row"><button type="button" onclick="detail(${j.id})">详情</button><button type="button" onclick="copyJob(${j.id})">${draft ? "继续编辑" : "复制再发"}</button>${draft || ["pending", "failed"].includes(j.status) ? `<button type="button" class="${draft || j.status === "pending" ? "danger" : ""}" onclick="change('${draft ? "discard" : j.status === "failed" ? "retry" : "cancel"}',${j.id})">${draft ? "删除" : j.status === "failed" ? "重试" : "取消"}</button>` : ""}</div></div>`;
+          })
+          .join("") || empty(draft ? "暂无草稿" : "暂无发布记录");
+    }
+
+    function item(id) {
+      return (draft ? state.drafts : state.jobs).find((j) => j.id === id);
+    }
+
+    function detail(id) {
+      let j = item(id);
+      if (!j) return;
+      let f = safeJson(j.data || j.form, {});
+      const stLabel = draft ? "暂存" : jobStatusLabel(j);
+      const bodyText = f.body ?? j.body ?? "";
+      const tagsList = parseTags(f.tags);
+      const shotName = !draft ? j.screenshot || (j.detail || "").match(/现场截图：([a-z0-9_-]+\.png)/i)?.[1] || "" : "";
+      const accountDesc = draft
+        ? (f.accounts || []).map((k) => (state.accounts[k] ? nick(state.accounts[k]) : k)).join("、") || "未选择"
+        : tag(j.platform) + " " + esc(state.accounts[j.account]?.actual || j.name);
+      const isSched = (j.method || (f.at ? "定时" : "立即")) === "定时";
+      const rows = [
+        ["作品标题", esc(j.title || f.title || "未命名")],
+        ["当前状态", badge(stLabel, jobBadgeClass(j))],
+        ["发布账号", accountDesc],
+        ["类型方式", esc(kind(j.kind || f.kind) + " · " + (j.method || (f.at ? "定时" : "立即")) + " · " + (j.access || f.access || "公开"))],
+        ["创建时间", esc(date(j.created || j.updated))],
+        !draft && isSched ? ["原计划时间", esc(j.due ? date(j.due) : "—")] : null,
+        !draft && j.status === "submitted" ? ["实际发出", esc(date(j.submitted_at || j.due))] : null,
+        !draft && !isSched && j.status !== "submitted" ? ["排期时间", esc(j.due ? date(j.due) : "立即")] : null,
+        draft && f.at ? ["计划时间", esc(f.at.replace("T", " "))] : null,
+        bodyText ? ["作品正文", esc(bodyText)] : null,
+        tagsList.length ? ["话题标签", tagsList.map((t) => '<span class="tag-chip">#' + esc(t) + "</span>").join(" ")] : null,
+      ]
+        .filter(Boolean)
+        .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`)
+        .join("");
+      const shotUrl = shotName ? "/api/debug/" + encodeURIComponent(shotName) : "";
+      modal({
+        title: (draft ? "草稿详情 #" : "作品详情 #") + id,
+        body:
+          `<dl class="detail-grid">${rows}</dl>` +
+          (j.detail ? `<div class="detail-err"><b>执行日志</b><br>${esc(j.detail)}</div>` : "") +
+          (shotName
+            ? `<div class="shot-card"><div class="shot-head"><span>失败现场调试截图（${esc(shotName)}）</span><a href="${shotUrl}" target="_blank" rel="noopener">新窗口查看原图</a></div><img class="detail-shot" src="${shotUrl}" alt="失败现场截图"></div>`
+            : ""),
+      });
+    }
+
+    function copyJob(id) {
+      let j = item(id);
+      if (!j) return;
+      let parsed = safeJson(j.data || j.form, {});
+      form = { ...blank(), title: j.title || "", body: j.body || "", accounts: j.account ? [j.account] : [], ...parsed };
+      if (draft) {
+        form.draftId = id;
+        form.draftVersion = j.updated;
+      } else {
+        delete form.draftId;
+        delete form.draftVersion;
+        form.accounts = j.account ? [j.account] : [];
+        form.at = "";
+        form.scheduled = j.method === "定时";
+        form.kind = j.kind || form.kind;
+        form.access = j.access || form.access;
+      }
+      save();
+      go("post");
+    }
+
+    async function change(a, id) {
+      if (
+        confirm(
+          a === "retry" ? "立即重新排队？" : a === "discard" ? "确认删除这份草稿？" : "确认取消这条待发任务？",
+        )
+      ) {
+        const payload = a === "discard" ? { id, draftVersion: item(id)?.updated } : { id };
+        const res = await api(a, payload);
+        if (res?.conflict) {
+          toast("草稿已在其他设备变更，已刷新列表", true);
+          await refresh();
+          return;
+        }
+        if (a === "discard" && form.draftId === id) {
+          form = blank();
+          save();
+        }
+        await refresh();
+      }
+    }
+
+    function dashboard() {
+      let day = (t) => Math.floor((t + 28800) / 86400),
+        now = day(Date.now() / 1000),
+        start = days
+          ? now - days + 1
+          : Math.min(
+              now,
+              ...state.stats.map((s) => day(s.stamp)),
+              ...state.jobs.map((j) => day(j.created || j.due)),
+            ),
+        rows = state.jobs.filter((j) => day(j.created || j.due) >= start),
+        count = (s) => rows.filter((j) => j.status === s).length,
+        ok = count("submitted"),
+        fail = count("failed");
+      let points = {},
+        rank = {},
+        platforms = { 抖音: 0, 小红书: 0 };
+      for (let j of rows.filter((j) => j.status === "submitted")) {
+        let d = day(j.created || j.due);
+        points[d] = (points[d] || 0) + 1;
+        rank[j.account] = (rank[j.account] || 0) + 1;
+        platforms[platform(j.platform)]++;
+      }
+      let n = now - start + 1,
+        peak = Math.max(0, ...Object.values(points)),
+        max = Math.max(2, peak),
+        mid = Math.round(max / 2),
+        coords = Array.from({ length: Math.max(n, 2) }, (_, i) => [
+          36 + (748 * i) / Math.max(1, n - 1),
+          142 - (118 * (points[Math.min(start + i, now)] || 0)) / max,
+        ]),
+        line = coords.map((p) => p.join(",")).join(" "),
+        area = `${coords[0][0]},142 ${line} ${coords[coords.length - 1][0]},142`,
+        dots =
+          coords.length <= 31
+            ? coords
+                .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#ffffff" stroke="#2862e4" stroke-width="2"/>`)
+                .join("")
+            : "";
+      let cards = (items) =>
+        '<div class="stats">' +
+        items
+          .map(([k, v]) => '<div class="card"><small>' + esc(k) + "</small><strong>" + esc(v) + "</strong></div>")
+          .join("") +
+        "</div>";
+      let rankRows = [...Object.entries(platforms), ...Object.entries(rank).sort((a, b) => b[1] - a[1])]
+        .map(([k, v]) => {
+          const pct = ok ? Math.round((100 * v) / ok) : 0;
+          const fillCls = k === "小红书" ? "xhs" : k === "抖音" ? "douyin" : "";
+          return `<div class="rank"><span>${esc(state.accounts[k] ? nick(state.accounts[k]) : k)}</span><div class="bar-track"><div class="bar-fill ${fillCls}" style="width:${pct}%"></div></div><b>${v}</b></div>`;
+        })
+        .join("");
+
+      $("page").innerHTML =
+        `<div class="bar"><div class="row">${[7, 30, 0]
+          .map((d) => `<button type="button" class="${days === d ? "black" : ""}" onclick="days=${d};dashboard()">${d ? "近 " + d + " 日" : "全部"}</button>`)
+          .join("")}</div><button type="button" id="batch" onclick="batch('metrics')">刷新数据</button></div>` +
+        cards([
+          ["发布数（已提交）", ok],
+          ["成功率", ok + fail ? ((100 * ok) / (ok + fail)).toFixed(1) + "%" : "—"],
+          ["待发", count("pending")],
+          ["发布中", count("running")],
+          ["失败", fail],
+          ["结果未知", count("unknown")],
+        ]) +
+        `<section><h2>提交趋势 · 按任务创建日</h2><svg viewBox="0 0 800 164"><defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2862e4" stop-opacity="0.18"/><stop offset="100%" stop-color="#2862e4" stop-opacity="0.01"/></linearGradient></defs><path d="M36 24H784 M36 83H784 M36 142H784" stroke="#e7ecf4" stroke-dasharray="3 3"/><text x="28" y="28" text-anchor="end" fill="#8b9ab2" font-size="11">${max}</text><text x="28" y="87" text-anchor="end" fill="#8b9ab2" font-size="11">${mid}</text><text x="28" y="146" text-anchor="end" fill="#8b9ab2" font-size="11">0</text><polygon points="${area}" fill="url(#areaGrad)"/><polyline points="${line}" stroke="#2862e4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${dots}</svg><div class="bar soft" style="margin:6px 0 18px"><span>${date(start * 86400 - 28800).split(" ")[0]}</span><span>单日峰值 ${peak} 次</span><span>今天</span></div><h2>平台与账号对比</h2>${rankRows}</section><br><h2>账号数据 · 后台最近一次可读快照</h2>` +
+        Object.entries(state.accounts)
+          .map(([k, a]) => {
+            let snap = state.stats.find((r) => r.account === k && day(r.stamp) >= start),
+              data = safeJson(snap?.data, {});
+            let fields =
+              a.platform === "xhs" && ("观看数" in data || !snap)
+                ? ["净涨粉", "观看数", "评论数", "点赞数", "收藏数"]
+                : ["新增粉丝", "新增播放", "新增评论", "新增点赞", "新增收藏"];
+            return (
+              '<section class="snapshot"><div class="bar"><div class="row" style="gap:8px">' +
+              tag(a.platform) +
+              "<b>" +
+              esc(nick(a)) +
+              "</b></div><small>" +
+              esc(
+                snap
+                  ? date(snap.stamp) + (data.统计周期 ? " · " + data.统计周期 : "")
+                  : a.busy
+                    ? "正在读取"
+                    : a.status === "登录有效"
+                      ? "暂无快照"
+                      : "请先登录",
+              ) +
+              "</small></div>" +
+              (snap ? cards(fields.map((x) => [x, data[x] ?? "—"])) : "") +
+              "</section>"
+            );
+          })
+          .join("");
+      updateBatch();
+    }
+
+    function help() {
+      const groups = [
+        {
+          title: "1. 首次初始化与健康诊断（客户端直连服务器，自动绕过代理）",
+          items: [
+            "cnpub config init --host your-server --url http://127.0.0.1:18920",
+            "cnpub doctor",
+            "cnpub accounts list",
+            "cnpub accounts check --all --wait",
+          ],
+        },
+        {
+          title: "2. 校验、干跑演练与一键发布（支持本地视频/多图直传或 payload.json）",
+          items: [
+            'cnpub validate --account xhs --video demo.mp4 --title "标题" --body "正文" --tags "好物,日常"',
+            'cnpub publish --account xhs --video demo.mp4 --title "标题" --at "2026-12-28 20:00" --dry-run',
+            'cnpub publish --account xhs --account douyin_xxx --video demo.mp4 --cover cover.jpg --title "标题"',
+            "cnpub upload demo.mp4 cover.jpg",
+          ],
+        },
+        {
+          title: "3. 草稿箱、发布记录排查与失败现场截图（全部支持 --json）",
+          items: [
+            "cnpub drafts list",
+            "cnpub records list --limit 20",
+            "cnpub records show 2",
+            "cnpub records screenshot 1 --out /tmp/fail_1.png",
+            "cnpub records retry 1",
+            "cnpub records clone 2 --out payload.json",
+            "cnpub stats --days 7",
+          ],
+        },
+      ];
+      let sample = JSON.stringify(
+        {
+          accounts: ["xhs"],
+          kind: "video",
+          media: ["上传返回的 32位hex.mp4"],
+          cover: "",
+          title: "标题",
+          body: "正文内容",
+          tags: "好物,日常",
+          access: "公开",
+          at: "2030-08-01 20:00",
+        },
+        null,
+        2,
+      );
+      const groupHtml = groups
+        .map(
+          (g) =>
+            `<h2>${esc(g.title)}</h2>` +
+            g.items
+              .map(
+                (c) =>
+                  '<div class="bar"><code>' +
+                  esc(c) +
+                  '</code><button type="button" onclick="copyText(this)">复制</button></div>',
+              )
+              .join(""),
+        )
+        .join("");
+      $("page").innerHTML =
+        "<section>" +
+        "<p class='soft' style='margin:0 0 14px'>本机快捷命令 <code>cnpub</code> 位于 <code>~/.local/bin/cnpub</code>，自动读取 <code>~/.config/cn-social-publisher/web.key</code>（chmod 600）并强制绕过系统代理。所有子命令均支持 <code>--json</code> 与 <code>--help</code>。</p>" +
+        groupHtml +
+        '<h2>REST API 速查</h2><p class="soft" style="margin-top:-6px">除健康检查外，所有请求需携带 <code>Authorization: Bearer 控制台密钥</code>。网页与 <code>cnpub</code> 共用同一套 SQLite 队列与草稿箱。</p>' +
+        '<div class="api-list">' +
+        '<div class="api-row"><span class="method-tag">GET</span><code>/api/doctor | /api/network?refresh=1</code><small>服务健康、调度器、出口 IP 与代理风险检测</small></div>' +
+        '<div class="api-row"><span class="method-tag">GET</span><code>/api/accounts</code><small>查询账号列表（优先展示平台真实昵称 actual）</small></div>' +
+        '<div class="api-row"><span class="method-tag post">POST</span><code>/api/accounts/check | add | login-qr | rm</code><small>账号检测、新增、扫码授权与移除</small></div>' +
+        '<div class="api-row"><span class="method-tag post">POST</span><code>/api/media/mp4 | jpg | png</code><small>流式上传视频/图片/封面（上限 2 GB）</small></div>' +
+        '<div class="api-row"><span class="method-tag post">POST</span><code>/api/validate</code><small>发布前全面校验（账号/格式/字数/定时/防重，不入队）</small></div>' +
+        '<div class="api-row"><span class="method-tag post">POST</span><code>/api/publish</code><small>单号/多号入队发布，支持 dry_run 演练</small></div>' +
+        '<div class="api-row"><span class="method-tag">GET</span><code>/api/drafts | /api/records | /api/records/&lt;id&gt;/screenshot</code><small>草稿箱、多维筛选记录与失败现场截图</small></div>' +
+        '<div class="api-row"><span class="method-tag">GET</span><code>/api/stats?days=7|30|all</code><small>发布趋势统计与后台数据快照（POST /api/stats/refresh 刷新）</small></div>' +
+        "</div>" +
+        '<div class="code-box"><pre>' +
+        esc(sample) +
+        '</pre><button type="button" onclick="copyText(this)">复制</button></div>' +
+        '<p class="soft" style="margin:0">提示：HTTP 仅限受信内网或 SSH/VPN 隧道访问；严禁打印或外传 <code>web.key</code>。</p></section>';
+    }
+
+    async function copyText(b) {
+      const text = b.previousElementSibling.textContent;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          toast("已复制");
+          return;
+        }
+      } catch {}
+      let t = document.createElement("textarea");
+      t.value = text;
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.append(t);
+      t.select();
+      toast(document.execCommand("copy") ? "已复制" : "请手动复制");
+      t.remove();
+    }
+
+    refresh();
+    setInterval(() => {
+      if (
+        !loading &&
+        (active ||
+          Object.values(state?.accounts || {}).some((a) => a.busy) ||
+          (view === "jobs" && !draft && state?.jobs.some((j) => ["pending", "running"].includes(j.status))))
+      )
+        refresh();
+    }, 1000);
+  </script>
+</html>

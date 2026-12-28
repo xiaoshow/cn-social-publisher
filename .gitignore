@@ -1,0 +1,36 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# 运行态、账号与登录资料
+state/
+accounts*.json
+!accounts.example.json
+config.json
+*cookies*
+*.db
+*.db-*
+*.sqlite*
+*.lock
+
+# 密钥
+.env*
+!.env.example
+*.key
+*.pem
+
+# 日志、部署产物与备份
+*.log
+*.err
+*.plist
+*.bak*
+*.tmp
+
+# 截图与素材（如需 README 配图，先检查画面再单独放行）
+*.png
+*.jpg
+*.jpeg
+*.mp4
+
+.DS_Store
